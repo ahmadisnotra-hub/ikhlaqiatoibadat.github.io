@@ -1,0 +1,6 @@
+{
+  "name": "Ikhlaqiat-o-Ibadat Digital Book",
+  "description": "An interactive digital book on Islamic ethics, worship, and morals featuring flipbook reader and quizzes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
