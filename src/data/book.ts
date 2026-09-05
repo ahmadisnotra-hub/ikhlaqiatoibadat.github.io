@@ -7,10 +7,12 @@ import wudu from "@/assets/wudu.jpg";
 import ramadan from "@/assets/ramadan.jpg";
 import quran from "@/assets/quran.jpg";
 import lanternBook from "@/assets/lantern-book.jpg";
+import logo from "@/assets/app-logo.jpg";
 import { rabiPages, rabiChapterReviewData } from "./rabi";
 import type { ChapterReviewData } from "@/components/book/ChapterReview";
 
 export const images = {
+  logo,
   cover,
   nature,
   childrenMadinah,
@@ -34,7 +36,8 @@ export type Block =
   | { t: "callout"; title: Bi; text: Bi }
   | { t: "apply"; items: Bi[] }
   | { t: "list"; items: Bi[] }
-  | { t: "table"; head: Bi[]; rows: Bi[][] };
+  | { t: "table"; head: Bi[]; rows: Bi[][] }
+  | { t: "arabic-counting-100" };
 
 export type Question =
   | { type: "mcq"; q: Bi; options: Bi[]; answer: number }
@@ -1751,12 +1754,15 @@ const c3t2: Page[] = [
   },
 ];
 
-// Topic 3.3: Updated with English counting words as explicitly requested by user
+// Topic 3.3: Arabic Counting 1 to 100 & Quranic Numbers
 const c3t3: Page[] = [
   {
     kind: "content",
     topic: "3.3",
-    title: { en: "3.3 The Holy Quran & Arabic Numbers", ur: "٣.٣ قرآن مجید اور عربی اعداد و رموز" },
+    title: {
+      en: "3.3 The Holy Quran & Arabic Numbers (1 to 20)",
+      ur: "٣.٣ قرآن مجید اور عربی اعداد (۱ تا ۲۰)",
+    },
     blocks: [
       {
         t: "h",
@@ -1777,8 +1783,15 @@ const c3t3: Page[] = [
       {
         t: "p",
         text: {
-          en: "The Holy Quran is the miraculous, uncreated Word of Allah revealed to Prophet Muhammad ﷺ through Angel Jibreel over 23 years. It contains 114 Surahs, 30 Paras (Juz), 558 Rukus, 7 Manzils, and 6236 Ayahs. Understanding Arabic numbers and margin markers helps you navigate the Quran with ease.",
-          ur: "قرآن مجید اللہ تعالیٰ کا آخری کلام ہے جو حضرت جبریل امین کے ذریعے ۲۳ سال میں نازل ہوا۔ اس میں ۱۱۴ سورتیں، ۳۰ پارے، ۵۵۸ رکوع، ۷ منزلیں اور ۶۲۳۶ آیات ہیں۔ عربی اعداد اور قرآنی نشانات کو سمجھنا تلاوت کو آسان بناتا ہے۔",
+          en: "The Holy Quran is the miraculous, uncreated Word of Allah revealed to Prophet Muhammad ﷺ through Angel Jibreel over 23 years. It contains 114 Surahs, 30 Paras (Juz), 558 Rukus, 7 Manzils, and 6236 Ayahs. Understanding Arabic numbers from 1 to 100 helps you navigate the Quran, Ayah numbers, and Juz with confidence.",
+          ur: "قرآن مجید اللہ تعالیٰ کا آخری کلام ہے جو حضرت جبریل امین کے ذریعے ۲۳ سال میں نازل ہوا۔ اس میں ۱۱۴ سورتیں، ۳۰ پارے، ۵۵۸ رکوع، ۷ منزلیں اور ۶۲۳۶ آیات ہیں۔ ۱ سے ۱۰۰ تک عربی اعداد کو سیکھنا آیات، پارے اور صفحات کی پہچان میں مددگار ہے۔",
+        },
+      },
+      {
+        t: "h",
+        text: {
+          en: "Fundamental Digits: 0 to 10 (مفرد ہندسے)",
+          ur: "بنیادی مفرد ہندسے: ۰ تا ۱۰",
         },
       },
       {
@@ -1858,6 +1871,200 @@ const c3t3: Page[] = [
           ],
         ],
       },
+      {
+        t: "h",
+        text: {
+          en: "Compound Numbers: 11 to 20 (مرکب اعداد)",
+          ur: "مرکب اعداد: ۱۱ تا ۲۰",
+        },
+      },
+      {
+        t: "table",
+        head: [
+          { en: "Arabic Digit", ur: "عربی ہندسہ" },
+          { en: "English Digit", ur: "انگریزی ہندسہ" },
+          { en: "Word (English)", ur: "انگریزی لفظ" },
+          { en: "Arabic / Urdu Name", ur: "عربی / اردو نام" },
+        ],
+        rows: [
+          [
+            { en: "١١", ur: "١١" },
+            { en: "11", ur: "11" },
+            { en: "Eleven", ur: "Eleven" },
+            { en: "Ahada 'Ashar (أَحَدَ عَشَرَ) / گیارہ", ur: "أَحَدَ عَشَرَ / گیارہ" },
+          ],
+          [
+            { en: "١٢", ur: "١٢" },
+            { en: "12", ur: "12" },
+            { en: "Twelve", ur: "Twelve" },
+            { en: "Ithna 'Ashar (اِثْنَا عَشَرَ) / بارہ", ur: "اِثْنَا عَشَرَ / بارہ" },
+          ],
+          [
+            { en: "١٣", ur: "١٣" },
+            { en: "13", ur: "13" },
+            { en: "Thirteen", ur: "Thirteen" },
+            { en: "Thalathata 'Ashar (ثَلَاثَةَ عَشَرَ) / تیرہ", ur: "ثَلَاثَةَ عَشَرَ / تیرہ" },
+          ],
+          [
+            { en: "١٤", ur: "١٤" },
+            { en: "14", ur: "14" },
+            { en: "Fourteen", ur: "Fourteen" },
+            { en: "Arba'ata 'Ashar (أَرْبَعَةَ عَشَرَ) / چودہ", ur: "أَرْبَعَةَ عَشَرَ / چودہ" },
+          ],
+          [
+            { en: "١٥", ur: "١٥" },
+            { en: "15", ur: "15" },
+            { en: "Fifteen", ur: "Fifteen" },
+            { en: "Khamsata 'Ashar (خَمْسَةَ عَشَرَ) / پندرہ", ur: "خَمْسَةَ عَشَرَ / پندرہ" },
+          ],
+          [
+            { en: "١٦", ur: "١٦" },
+            { en: "16", ur: "16" },
+            { en: "Sixteen", ur: "Sixteen" },
+            { en: "Sittata 'Ashar (سِتَّةَ عَشَرَ) / سولہ", ur: "سِتَّةَ عَشَرَ / سولہ" },
+          ],
+          [
+            { en: "١٧", ur: "١٧" },
+            { en: "17", ur: "17" },
+            { en: "Seventeen", ur: "Seventeen" },
+            { en: "Sab'ata 'Ashar (سَبْعَةَ عَشَرَ) / سترہ", ur: "سَبْعَةَ عَشَرَ / سترہ" },
+          ],
+          [
+            { en: "١٨", ur: "١٨" },
+            { en: "18", ur: "18" },
+            { en: "Eighteen", ur: "Eighteen" },
+            {
+              en: "Thamaniyata 'Ashar (ثَمَانِيَةَ عَشَرَ) / اٹھارہ",
+              ur: "ثَمَانِيَةَ عَشَرَ / اٹھارہ",
+            },
+          ],
+          [
+            { en: "١٩", ur: "١٩" },
+            { en: "19", ur: "19" },
+            { en: "Nineteen", ur: "Nineteen" },
+            { en: "Tis'ata 'Ashar (تِسْعَةَ عَشَرَ) / انیس", ur: "تِسْعَةَ عَشَرَ / انیس" },
+          ],
+          [
+            { en: "٢٠", ur: "٢٠" },
+            { en: "20", ur: "20" },
+            { en: "Twenty", ur: "Twenty" },
+            { en: "'Ishrun (عِشْرُونَ) / بیس", ur: "عِشْرُونَ / بیس" },
+          ],
+        ],
+      },
+      {
+        t: "callout",
+        title: {
+          en: "Pattern of Teens (۱۱ تا ۱۹ کے اصول)",
+          ur: "عربی میں ۱۱ تا ۱۹ کا خوبصورت قاعدہ",
+        },
+        text: {
+          en: "Notice that numbers from 11 to 19 in Arabic consist of two parts: the unit first, followed by ''Ashar' (عَشَرَ), which denotes ten! At 20, we arrive at the first decade: ''Ishrun' (عِشْرُونَ).",
+          ur: "غور فرمائیں کہ ۱۱ سے ۱۹ تک کے اعداد دو اجزاء پر مشتمل ہیں: پہلے اکائی کا نام اور بعد میں 'عَشَرَ' (دس) آتا ہے۔ ۲۰ پر پہلی دہائی شروع ہوتی ہے جسے 'عِشْرُونَ' کہتے ہیں۔",
+        },
+      },
+    ],
+  },
+  {
+    kind: "content",
+    topic: "3.3",
+    title: {
+      en: "3.3 Arabic Counting: 21 to 100 & Decades",
+      ur: "٣.٣ عربی گنتی: ۲۱ تا ۱۰۰ اور دہائیاں",
+    },
+    blocks: [
+      {
+        t: "callout",
+        title: {
+          en: "The Golden Rule of Arabic Numbers (21 to 99)",
+          ur: "عربی گنتی (۲۱ تا ۹۹) کا سنہری قاعدہ",
+        },
+        text: {
+          en: "In Arabic, for numbers 21 to 99, the unit is spoken first, followed by the conjunction 'wa' (and / وَ), and then the decade! For example: 21 = Wahid wa-'Ishrun (وَاحِدٌ وَعِشْرُونَ) [literally: One and Twenty], 25 = Khamsah wa-'Ishrun (خَمْسَةٌ وَعِشْرُونَ), and 99 = Tis'ah wa-Tis'un (تِسْعَةٌ وَتِسْعُونَ). 100 is called Mi'ah (مِائَة).",
+          ur: "عربی زبان میں ۲۱ سے ۹۹ تک کے مرکب اعداد میں پہلے اکائی کا ہندسہ، پھر حرف 'وَ' (اور)، اور پھر دہائی بولی جاتی ہے۔ جیسے ۲۱ = وَاحِدٌ وَعِشْرُونَ (اکیس)، ۲۵ = خَمْسَةٌ وَعِشْرُونَ (پچیس)، اور ۹۹ = تِسْعَةٌ وَتِسْعُونَ (ننانوے)۔ اور ۱۰۰ کو 'مِائَة' کہتے ہیں۔",
+        },
+      },
+      {
+        t: "h",
+        text: {
+          en: "The Decades: 10 to 100 (عقود: ۱۰ تا ۱۰۰)",
+          ur: "عربی دہائیاں (عقود): ۱۰ تا ۱۰۰",
+        },
+      },
+      {
+        t: "table",
+        head: [
+          { en: "Arabic Digit", ur: "عربی ہندسہ" },
+          { en: "English Digit", ur: "انگریزی ہندسہ" },
+          { en: "Word (English)", ur: "انگریزی لفظ" },
+          { en: "Arabic / Urdu Name", ur: "عربی / اردو نام" },
+        ],
+        rows: [
+          [
+            { en: "١٠", ur: "١٠" },
+            { en: "10", ur: "10" },
+            { en: "Ten", ur: "Ten" },
+            { en: "'Asharah (عَشَرَة) / دس", ur: "عَشَرَة / دس" },
+          ],
+          [
+            { en: "٢٠", ur: "٢٠" },
+            { en: "20", ur: "20" },
+            { en: "Twenty", ur: "Twenty" },
+            { en: "'Ishrun (عِشْرُونَ) / بیس", ur: "عِشْرُونَ / بیس" },
+          ],
+          [
+            { en: "٣٠", ur: "٣٠" },
+            { en: "30", ur: "30" },
+            { en: "Thirty", ur: "Thirty" },
+            { en: "Thalathun (ثَلَاثُونَ) / تیس", ur: "ثَلَاثُونَ / تیس" },
+          ],
+          [
+            { en: "٤٠", ur: "٤٠" },
+            { en: "40", ur: "40" },
+            { en: "Forty", ur: "Forty" },
+            { en: "Arba'un (أَرْبَعُونَ) / چالیس", ur: "أَرْبَعُونَ / چالیس" },
+          ],
+          [
+            { en: "٥٠", ur: "٥٠" },
+            { en: "50", ur: "50" },
+            { en: "Fifty", ur: "Fifty" },
+            { en: "Khamsun (خَمْسُونَ) / پچاس", ur: "خَمْسُونَ / پچاس" },
+          ],
+          [
+            { en: "٦٠", ur: "٦٠" },
+            { en: "60", ur: "60" },
+            { en: "Sixty", ur: "Sixty" },
+            { en: "Sittun (سِتُّونَ) / ساٹھ", ur: "سِتُّونَ / ساٹھ" },
+          ],
+          [
+            { en: "٧٠", ur: "٧٠" },
+            { en: "70", ur: "70" },
+            { en: "Seventy", ur: "Seventy" },
+            { en: "Sab'un (سَبْعُونَ) / ستر", ur: "سَبْعُونَ / ستر" },
+          ],
+          [
+            { en: "٨٠", ur: "٨٠" },
+            { en: "80", ur: "80" },
+            { en: "Eighty", ur: "Eighty" },
+            { en: "Thamanun (ثَمَانُونَ) / اسی", ur: "ثَمَانُونَ / اسی" },
+          ],
+          [
+            { en: "٩٠", ur: "٩٠" },
+            { en: "90", ur: "90" },
+            { en: "Ninety", ur: "Ninety" },
+            { en: "Tis'un (تِسْعُونَ) / نوے", ur: "تِسْعُونَ / نوے" },
+          ],
+          [
+            { en: "١٠٠", ur: "١٠٠" },
+            { en: "100", ur: "100" },
+            { en: "One Hundred", ur: "One Hundred" },
+            { en: "Mi'ah (مِائَة) / ایک سو", ur: "مِائَة / ایک سو" },
+          ],
+        ],
+      },
+      {
+        t: "arabic-counting-100",
+      },
     ],
   },
   {
@@ -1865,7 +2072,10 @@ const c3t3: Page[] = [
     topic: "3.3",
     quiz: {
       id: "q3.3",
-      title: { en: "Quiz — Quran Facts & Arabic Digits", ur: "فوری جائزہ — قرآنی معلومات و اعداد" },
+      title: {
+        en: "Quiz — Quran Facts & Arabic Numbers 1 to 100",
+        ur: "فوری جائزہ — قرآنی معلومات و عربی گنتی (۱ تا ۱۰۰)",
+      },
       questions: [
         {
           type: "mcq",
@@ -1884,16 +2094,16 @@ const c3t3: Page[] = [
         {
           type: "mcq",
           q: {
-            en: "How many Manzils are in the Holy Quran for weekly completion?",
-            ur: "ہفتہ وار دور مکمل کرنے کے لیے قرآن میں کتنی منزلیں ہیں؟",
+            en: "How is the number 100 written in Arabic numerals and spoken in Arabic?",
+            ur: "عدد ۱۰۰ کو عربی میں کیسے لکھا اور بولا جاتا ہے؟",
           },
           options: [
-            { en: "5", ur: "۵" },
-            { en: "7", ur: "۷" },
-            { en: "30", ur: "۳۰" },
-            { en: "40", ur: "۴۰" },
+            { en: "١٠ - 'Asharah", ur: "١٠ - عَشَرَة" },
+            { en: "٥٠ - Khamsun", ur: "٥٠ - خَمْسُونَ" },
+            { en: "١٠٠ - Mi'ah", ur: "١٠٠ - مِائَة" },
+            { en: "١٠٠٠ - Alf", ur: "١٠٠٠ - أَلْف" },
           ],
-          answer: 1,
+          answer: 2,
         },
         {
           type: "mcq",
@@ -1912,18 +2122,18 @@ const c3t3: Page[] = [
         {
           type: "tf",
           q: {
-            en: "The Arabic digit ٨ represents the number 8 (Eight / آٹھ) in English.",
-            ur: "عربی ہندسہ ٨ انگریزی میں عدد 8 (آٹھ) کو ظاہر کرتا ہے۔",
+            en: "In Arabic numbers from 21 to 99, the unit is spoken before the decade (e.g. 21 is Wahid wa-'Ishrun).",
+            ur: "عربی زبان میں ۲۱ سے ۹۹ تک کے اعداد میں اکائی دہائی سے پہلے بولی جاتی ہے (جیسے ۲۱ = وَاحِدٌ وَعِشْرُونَ)۔",
           },
           answer: true,
         },
         {
           type: "fill",
           q: {
-            en: "The Arabic digit ٧ means ______ in English.",
-            ur: "عربی ہندسہ ٧ کا انگریزی میں مطلب ______ ہے۔",
+            en: "The Arabic numeral for the number 50 is ______.",
+            ur: "عدد 50 (پچاس) کا عربی ہندسہ ______ ہے۔",
           },
-          answer: { en: "7", ur: "7" },
+          answer: { en: "٥٠", ur: "٥٠" },
         },
       ],
     },
@@ -2275,7 +2485,10 @@ export const chapters = [
       },
       {
         id: "3.3",
-        title: { en: "3.3 Holy Quran & Arabic Numbers", ur: "٣.٣ قرآن مجید اور عربی گنتی" },
+        title: {
+          en: "3.3 Holy Quran & Arabic Numbers (1 to 100)",
+          ur: "٣.٣ قرآن مجید اور عربی گنتی (۱ تا ۱۰۰)",
+        },
       },
       {
         id: "quran-lab",

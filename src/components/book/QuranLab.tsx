@@ -13,6 +13,7 @@ import {
 import type { Lang } from "@/lib/store";
 import { isUrdu, pickBi } from "./blocks";
 import { playCorrect, playStars } from "@/lib/sound";
+import { arabicNumbers100 } from "@/data/arabicNumbers100";
 
 export type ArabicNumberItem = {
   ar: string;
@@ -23,7 +24,78 @@ export type ArabicNumberItem = {
   wordUr: string;
   meaningUr: string;
   fact?: { en: string; ur: string };
-  category: "digits" | "teens" | "quranic";
+  category: "digits" | "teens" | "decades" | "all-100" | "quranic";
+};
+
+const specialFacts: { [key: number]: { en: string; ur: string } } = {
+  0: {
+    en: "Arabic introduced zero to the world mathematics!",
+    ur: "مسلمان سائنسدانوں نے صفر کا تصور دنیا کو دیا۔",
+  },
+  1: {
+    en: "Allah is One (Wahid) with no partners.",
+    ur: "اللہ ایک ہے، اس کا کوئی شریک نہیں۔",
+  },
+  2: {
+    en: "There are two Eids in Islam: Eid al-Fitr and Eid al-Adha.",
+    ur: "اسلام میں دو عیدیں ہیں: عید الفطر اور عید الاضحیٰ۔",
+  },
+  3: {
+    en: "We wash body parts 3 times in Wudu.",
+    ur: "وضو میں اعضاء کو تین تین بار دھونا سنت ہے۔",
+  },
+  4: {
+    en: "There are 4 Sacred Months and 4 major heavenly Books.",
+    ur: "چار حرمت والے مہینے اور چار بڑی آسمانی کتابیں ہیں۔",
+  },
+  5: {
+    en: "Islam is built upon 5 Pillars!",
+    ur: "اسلام کی بنیاد ۵ ارکان پر ہے۔",
+  },
+  6: {
+    en: "There are 6 Articles of Iman in Islam.",
+    ur: "ایمان کے چھ بنیادی ارکان ہیں۔",
+  },
+  7: {
+    en: "There are 7 Manzils in the Holy Quran and 7 circuits in Tawaf.",
+    ur: "قرآن پاک میں ۷ منزلیں اور طواف کے ۷ چکر ہوتے ہیں۔",
+  },
+  8: {
+    en: "Eight angels will bear the Throne on the Last Day.",
+    ur: "روزِ قیامت آٹھ فرشتے عرش کو اٹھائیں گے۔",
+  },
+  9: {
+    en: "The 9th month of Islamic calendar is the blessed Ramadan.",
+    ur: "اسلامی سال کا نواں مہینہ مبارک رمضان ہے۔",
+  },
+  10: {
+    en: "The first 10 days of Dhul-Hijjah are the most beloved days.",
+    ur: "ذی الحجہ کے پہلے دس دن اللہ کے ہاں بہت محبوب ہیں۔",
+  },
+  12: {
+    en: "12 Rabi' al-Awwal is the blessed birth date of Prophet Muhammad ﷺ.",
+    ur: "۱۲ ربیع الاول نبی کریم ﷺ کی مبارک ولادت کا دن ہے۔",
+  },
+  30: {
+    en: "The Holy Quran contains 30 Paras / Juz.",
+    ur: "قرآن پاک میں ۳۰ پارے (اجزاء) ہیں۔",
+  },
+  40: {
+    en: "Prophet Muhammad ﷺ received the first revelation at age 40.",
+    ur: "نبی کریم ﷺ پر ۴۰ سال کی عمر میں پہلی وحی نازل ہوئی۔",
+  },
+  70: {
+    en: "The Prophet ﷺ sought forgiveness more than 70 times daily.",
+    ur: "نبی کریم ﷺ روزانہ ۷۰ سے زائد بار استغفار فرمایا کرتے تھے۔",
+  },
+  99: {
+    en: "Asma-ul-Husna: The 99 Beautiful Names of Allah.",
+    ur: "اسمائے حسنیٰ: اللہ تعالیٰ کے ۹۹ مبارک صفاتی نام۔",
+  },
+  100: {
+    en: "Great reward for reciting SubhanAllah wa Bihamdihi 100 times daily.",
+    ur: "روزانہ ۱۰۰ مرتبہ سبحان اللہ وبحمدہ پڑھنے کی عظیم فضیلت۔",
+  },
 };
 
 export const arabicNumbersData: ArabicNumberItem[] = [
@@ -36,230 +108,26 @@ export const arabicNumbersData: ArabicNumberItem[] = [
     wordUr: "صفر",
     meaningUr: "صفر (۰)",
     category: "digits",
-    fact: {
-      en: "Arabic introduced zero to the world mathematics!",
-      ur: "مسلمان سائنسدانوں نے صفر کا تصور دنیا کو دیا۔",
-    },
+    fact: specialFacts[0],
   },
-  {
-    ar: "١",
-    enDigit: "1",
-    nameAr: "وَاحِد",
-    nameEn: "Wahid",
-    wordEn: "One",
-    wordUr: "واحد / ایک",
-    meaningUr: "ایک (۱)",
-    category: "digits",
-    fact: {
-      en: "Allah is One (Wahid) with no partners.",
-      ur: "اللہ ایک ہے، اس کا کوئی شریک نہیں۔",
-    },
-  },
-  {
-    ar: "٢",
-    enDigit: "2",
-    nameAr: "اِثْنَان",
-    nameEn: "Ithnan",
-    wordEn: "Two",
-    wordUr: "اثنان / دو",
-    meaningUr: "دو (۲)",
-    category: "digits",
-    fact: {
-      en: "There are two Eids in Islam: Eid al-Fitr and Eid al-Adha.",
-      ur: "اسلام میں دو عیدیں ہیں: عید الفطر اور عید الاضحیٰ۔",
-    },
-  },
-  {
-    ar: "٣",
-    enDigit: "3",
-    nameAr: "ثَلَاثَة",
-    nameEn: "Thalathah",
-    wordEn: "Three",
-    wordUr: "ثلاثہ / تین",
-    meaningUr: "تین (۳)",
-    category: "digits",
-    fact: {
-      en: "We wash body parts 3 times in Wudu.",
-      ur: "وضو میں اعضاء کو تین تین بار دھونا سنت ہے۔",
-    },
-  },
-  {
-    ar: "٤",
-    enDigit: "4",
-    nameAr: "أَرْبَعَة",
-    nameEn: "Arba'ah",
-    wordEn: "Four",
-    wordUr: "اربعہ / چار",
-    meaningUr: "چار (۴)",
-    category: "digits",
-    fact: {
-      en: "There are 4 Sacred Months and 4 major heavenly Books.",
-      ur: "چار حرمت والے مہینے اور چار بڑی آسمانی کتابیں ہیں۔",
-    },
-  },
-  {
-    ar: "٥",
-    enDigit: "5",
-    nameAr: "خَمْسَة",
-    nameEn: "Khamsah",
-    wordEn: "Five",
-    wordUr: "خمسہ / پانچ",
-    meaningUr: "پانچ (۵)",
-    category: "digits",
-    fact: { en: "Islam is built upon 5 Pillars!", ur: "اسلام کی بنیاد ۵ ارکان پر ہے۔" },
-  },
-  {
-    ar: "٦",
-    enDigit: "6",
-    nameAr: "سِتَّة",
-    nameEn: "Sittah",
-    wordEn: "Six",
-    wordUr: "ستہ / چھ",
-    meaningUr: "چھ (۶)",
-    category: "digits",
-    fact: { en: "There are 6 Articles of Iman in Islam.", ur: "ایمان کے چھ بنیادی ارکان ہیں۔" },
-  },
-  {
-    ar: "٧",
-    enDigit: "7",
-    nameAr: "سَبْعَة",
-    nameEn: "Sab'ah",
-    wordEn: "Seven",
-    wordUr: "سبعہ / سات",
-    meaningUr: "سات (۷)",
-    category: "digits",
-    fact: {
-      en: "There are 7 Manzils in the Holy Quran and 7 circuits in Tawaf.",
-      ur: "قرآن پاک میں ۷ منزلیں اور طواف کے ۷ چکر ہوتے ہیں۔",
-    },
-  },
-  {
-    ar: "٨",
-    enDigit: "8",
-    nameAr: "ثَمَانِيَة",
-    nameEn: "Thamaniyah",
-    wordEn: "Eight",
-    wordUr: "ثمانیہ / آٹھ",
-    meaningUr: "آٹھ (۸)",
-    category: "digits",
-    fact: {
-      en: "Eight angels will bear the Throne on the Last Day.",
-      ur: "روزِ قیامت آٹھ فرشتے عرش کو اٹھائیں گے۔",
-    },
-  },
-  {
-    ar: "٩",
-    enDigit: "9",
-    nameAr: "تِسْعَة",
-    nameEn: "Tis'ah",
-    wordEn: "Nine",
-    wordUr: "تسعہ / نو",
-    meaningUr: "نو (۹)",
-    category: "digits",
-    fact: {
-      en: "The 9th month of Islamic calendar is the blessed Ramadan.",
-      ur: "اسلامی سال کا نواں مہینہ مبارک رمضان ہے۔",
-    },
-  },
-  {
-    ar: "١٠",
-    enDigit: "10",
-    nameAr: "عَشَرَة",
-    nameEn: "'Asharah",
-    wordEn: "Ten",
-    wordUr: "عشرہ / دس",
-    meaningUr: "دس (۱۰)",
-    category: "digits",
-    fact: {
-      en: "The first 10 days of Dhul-Hijjah are the most beloved days.",
-      ur: "ذی الحجہ کے پہلے دس دن اللہ کے ہاں بہت محبوب ہیں۔",
-    },
-  },
-  {
-    ar: "١١",
-    enDigit: "11",
-    nameAr: "أَحَدَ عَشَرَ",
-    nameEn: "Ahada 'Ashar",
-    wordEn: "Eleven",
-    wordUr: "گیارہ",
-    meaningUr: "گیارہ (۱۱)",
-    category: "teens",
-  },
-  {
-    ar: "١٢",
-    enDigit: "12",
-    nameAr: "اِثْنَا عَشَرَ",
-    nameEn: "Ithna 'Ashar",
-    wordEn: "Twelve",
-    wordUr: "بارہ",
-    meaningUr: "بارہ (۱۲)",
-    category: "teens",
-    fact: {
-      en: "12 Rabi' al-Awwal is the blessed birth date of Prophet Muhammad ﷺ.",
-      ur: "۱۲ ربیع الاول نبی کریم ﷺ کی مبارک ولادت کا دن ہے۔",
-    },
-  },
-  {
-    ar: "١٣",
-    enDigit: "13",
-    nameAr: "ثَلَاثَةَ عَشَرَ",
-    nameEn: "Thalathata 'Ashar",
-    wordEn: "Thirteen",
-    wordUr: "تیرہ",
-    meaningUr: "تیرہ (۱۳)",
-    category: "teens",
-  },
-  {
-    ar: "١٤",
-    enDigit: "14",
-    nameAr: "أَرْبَعَةَ عَشَرَ",
-    nameEn: "Arba'ata 'Ashar",
-    wordEn: "Fourteen",
-    wordUr: "چودہ",
-    meaningUr: "چودہ (۱۴)",
-    category: "teens",
-  },
-  {
-    ar: "١٥",
-    enDigit: "15",
-    nameAr: "خَمْسَةَ عَشَرَ",
-    nameEn: "Khamsata 'Ashar",
-    wordEn: "Fifteen",
-    wordUr: "پندرہ",
-    meaningUr: "پندرہ (۱۵)",
-    category: "teens",
-  },
-  {
-    ar: "٢٠",
-    enDigit: "20",
-    nameAr: "عِشْرُونَ",
-    nameEn: "'Ishrun",
-    wordEn: "Twenty",
-    wordUr: "بیس",
-    meaningUr: "بیس (۲۰)",
-    category: "teens",
-  },
-  {
-    ar: "٣٠",
-    enDigit: "30",
-    nameAr: "ثَلَاثُونَ",
-    nameEn: "Thalathun",
-    wordEn: "Thirty",
-    wordUr: "تیس",
-    meaningUr: "تیس (۳۰)",
-    category: "teens",
-    fact: { en: "The Holy Quran has 30 Paras / Juz.", ur: "قرآن پاک میں ۳۰ پارے ہیں۔" },
-  },
-  {
-    ar: "١٠٠",
-    enDigit: "100",
-    nameAr: "مِائَة",
-    nameEn: "Mi'ah",
-    wordEn: "One Hundred",
-    wordUr: "سو",
-    meaningUr: "ایک سو (۱۰۰)",
-    category: "quranic",
-  },
+  ...arabicNumbers100.map((item): ArabicNumberItem => {
+    let cat: "digits" | "teens" | "decades" | "all-100" = "all-100";
+    if (item.num <= 10) cat = "digits";
+    else if (item.num <= 20) cat = "teens";
+    else if (item.num % 10 === 0) cat = "decades";
+
+    return {
+      ar: item.arDigit,
+      enDigit: item.num.toString(),
+      nameAr: item.arName,
+      nameEn: item.enName,
+      wordEn: item.wordEn,
+      wordUr: item.wordUr,
+      meaningUr: `${item.wordUr} (${item.arDigit})`,
+      category: cat,
+      fact: specialFacts[item.num],
+    };
+  }),
   {
     ar: "١١٤",
     enDigit: "114",
@@ -311,7 +179,9 @@ export const arabicNumbersData: ArabicNumberItem[] = [
 export function QuranLabView({ lang }: { lang: Lang }) {
   const ur = isUrdu(lang);
   const [activeTab, setActiveTab] = useState<"numbers" | "ruku" | "ayah" | "manzil">("numbers");
-  const [category, setCategory] = useState<"all" | "digits" | "teens" | "quranic">("all");
+  const [category, setCategory] = useState<
+    "all" | "digits" | "teens" | "decades" | "all-100" | "quranic"
+  >("all");
   const [selectedNum, setSelectedNum] = useState<ArabicNumberItem>(arabicNumbersData[1]!);
   const [activeRukuPart, setActiveRukuPart] = useState<"top" | "mid" | "bot">("mid");
 
@@ -456,14 +326,14 @@ export function QuranLabView({ lang }: { lang: Lang }) {
               {ur ? "🏷️ زمرہ منتخب کریں:" : "🏷️ Category:"}
             </span>
             {[
-              { id: "all", label: ur ? "تمام اعداد" : "All Numbers" },
+              { id: "all", label: ur ? "تمام اعداد (۰ تا ۱۰۰+)" : "All (0–100+)" },
               { id: "digits", label: ur ? "۰ تا ۱۰ (مفرد ہندسے)" : "0 to 10 (Digits)" },
-              { id: "teens", label: ur ? "۱۱ تا ۳۰" : "11 to 30" },
+              { id: "teens", label: ur ? "۱۱ تا ۲۰ (مرکب اعداد)" : "11 to 20" },
+              { id: "decades", label: ur ? "دہائیاں (10, 20.. 100)" : "Decades (10, 20.. 100)" },
+              { id: "all-100", label: ur ? "۲۱ تا ۱۰۰ (مکمل گنتی)" : "21 to 100" },
               {
                 id: "quranic",
-                label: ur
-                  ? "بڑے قرآنی اعداد (100, 114, 558, 6236)"
-                  : "Big Quranic (100, 114, 558, 6236)",
+                label: ur ? "بڑے قرآنی اعداد (114, 558, 6236)" : "Big Quranic (114, 558, 6236)",
               },
             ].map((cat) => (
               <button
@@ -486,8 +356,8 @@ export function QuranLabView({ lang }: { lang: Lang }) {
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-amber-950">
                 {ur
-                  ? "🔢 ہندسہ منتخب کریں (۱ سے ۱۰ تک مکمل مشق):"
-                  : "🔢 Select Number (Practice 1 to 10):"}
+                  ? "🔢 ہندسہ منتخب کریں (۱ سے ۱۰۰ تک مکمل مشق):"
+                  : "🔢 Select Number (Practice 1 to 100):"}
               </span>
               <div className="flex items-center gap-1">
                 <button
@@ -526,7 +396,7 @@ export function QuranLabView({ lang }: { lang: Lang }) {
               </div>
             </div>
 
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2 max-h-56 overflow-y-auto p-1.5 rounded-xl bg-amber-50/40 border border-amber-200/60">
               {filteredNumbers.map((item) => {
                 const isSelected = selectedNum.ar === item.ar;
                 return (

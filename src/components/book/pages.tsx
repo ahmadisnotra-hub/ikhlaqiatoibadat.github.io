@@ -1,6 +1,7 @@
 import type { Page } from "@/data/book";
 import { chapters, images, strings, pages as allPages, topicPageIndex } from "@/data/book";
 import type { Lang } from "@/lib/store";
+import { useBook } from "@/lib/store";
 import { BlockView, isUrdu } from "./blocks";
 import { QuizView } from "./Quiz";
 import { QuranLabView } from "./QuranLab";
@@ -60,6 +61,7 @@ export function InteriorFrame({
 
 export function FrontCover({ lang }: { lang: Lang }) {
   const ur = isUrdu(lang);
+  const studentName = useBook((s) => s.studentName);
   return (
     <div className="relative h-full min-h-[840px] sm:min-h-[880px] w-full overflow-hidden bg-stone-950 text-amber-50 flex flex-col justify-between p-6 sm:p-8 select-none">
       {/* Background with cover image & subtle overlay */}
@@ -94,9 +96,16 @@ export function FrontCover({ lang }: { lang: Lang }) {
       </div>
 
       {/* Centerpiece Title Block */}
-      <div className="relative z-10 text-center my-auto py-6" dir={ur ? "rtl" : "ltr"}>
-        <div className="inline-flex items-center justify-center h-12 w-12 rounded-full border border-amber-400/60 bg-amber-950/50 backdrop-blur-xs mb-3 shadow-lg shadow-amber-950/50">
-          <span className="text-xl text-amber-300">★</span>
+      <div className="relative z-10 text-center my-auto py-4 sm:py-6" dir={ur ? "rtl" : "ltr"}>
+        <div className="mx-auto mb-3 flex items-center justify-center">
+          <div className="relative h-20 w-20 sm:h-24 sm:w-24 rounded-full border-2 border-amber-400/90 bg-amber-950/70 p-1 shadow-xl shadow-amber-950/70 ring-2 ring-amber-300/40">
+            <img
+              src={images.logo}
+              alt="Ikhlaqiat-o-Ibadat Logo"
+              referrerPolicy="no-referrer"
+              className="h-full w-full rounded-full object-cover"
+            />
+          </div>
         </div>
 
         <h1
@@ -125,6 +134,19 @@ export function FrontCover({ lang }: { lang: Lang }) {
           <span>
             {ur ? "جامع نصابی ایڈیشن · عمر ۶ تا ۱۴ سال" : "Comprehensive Edition · Age 6–14"}
           </span>
+        </div>
+
+        {/* Student Name Plate on Front Cover */}
+        <div className="mt-3 flex items-center justify-center">
+          <div className="inline-flex items-center gap-2 rounded-full border border-amber-400/70 bg-amber-950/80 px-4 py-1.5 backdrop-blur-xs shadow-md">
+            <span className="text-amber-400 text-xs">👤</span>
+            <span className={`text-xs font-semibold text-amber-200/90 ${ur ? "urdu" : ""}`}>
+              {ur ? "طالب علم:" : "Student:"}
+            </span>
+            <span className="text-xs sm:text-sm font-bold text-amber-100 tracking-wide">
+              {studentName || (ur ? "طالب علم" : "Student")}
+            </span>
+          </div>
         </div>
       </div>
 
@@ -208,7 +230,7 @@ export function BackCover({ lang }: { lang: Lang }) {
                 "Learn the blessed month of Rabi' al-Awwal & Prophetic Seerah.",
                 "Practise truthfulness, trust, salam and Islamic manners.",
                 "Perform salah, wudu, sawm and zakat with understanding.",
-                "Master Quranic symbols, Manzils and Arabic numerals 1 to 10.",
+                "Master Quranic symbols, Manzils and Arabic numerals 1 to 100.",
               ]
             : [
                 "اللہ تعالیٰ کو ایک خالق ماننا اور روزانہ شکر گزاری اپنانا۔",
@@ -216,7 +238,7 @@ export function BackCover({ lang }: { lang: Lang }) {
                 "ماہِ ربیع الاول کی فضیلت اور جامع سیرت النبی ﷺ۔",
                 "سچائی، امانت داری، سلام اور اسلامی آداب کی عملی مشق۔",
                 "نماز، وضو، روزہ اور زکوٰۃ کو درست طریقہ سے سمجھنا۔",
-                "قرآنی علامات، رکوع کے ۳ اعداد، ۷ منزلیں اور عربی گنتی (۱ تا ۱۰)۔",
+                "قرآنی علامات، رکوع کے ۳ اعداد، ۷ منزلیں اور عربی گنتی (۱ تا ۱۰۰)۔",
               ]
           ).map((line, i) => (
             <li key={i} className="flex items-start gap-2">
@@ -244,13 +266,26 @@ export function BackCover({ lang }: { lang: Lang }) {
             </span>
           ))}
         </div>
-        <p
-          className={`text-[0.72rem] text-amber-300/80 tracking-[0.2em] uppercase font-semibold ${
-            ur ? "urdu text-xs tracking-normal" : "font-display"
-          }`}
-        >
-          {strings.subtitle[lang]}
-        </p>
+        <div className="flex items-center justify-between gap-3 pt-1">
+          <p
+            className={`text-[0.72rem] text-amber-300/80 tracking-[0.2em] uppercase font-semibold ${
+              ur ? "urdu text-xs tracking-normal" : "font-display"
+            }`}
+          >
+            {strings.subtitle[lang]}
+          </p>
+          <div className="flex items-center gap-2">
+            <img
+              src={images.logo}
+              alt="Publisher Emblem"
+              referrerPolicy="no-referrer"
+              className="h-7 w-7 rounded-full border border-amber-400/80 shadow-xs object-cover"
+            />
+            <span className="font-display text-[0.65rem] tracking-wider text-amber-300 font-semibold">
+              ILQA Press
+            </span>
+          </div>
+        </div>
       </div>
     </div>
   );

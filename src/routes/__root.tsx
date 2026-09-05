@@ -104,7 +104,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400..700;1,400&family=Amiri:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400..700&display=swap",
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "icon", href: "/app-logo.png", type: "image/png" },
+      { rel: "apple-touch-icon", href: "/app-logo.png" },
+      { rel: "shortcut icon", href: "/favicon.ico" },
     ],
   }),
 

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import confetti from "canvas-confetti";
 import { Award, Printer, Sparkles, Star, Edit3, Check, UserCheck } from "lucide-react";
+import { images } from "@/data/book";
 import type { Lang } from "@/lib/store";
 import { useBook } from "@/lib/store";
 import { isUrdu } from "./blocks";
@@ -106,10 +107,20 @@ export function CertificateView({ lang }: { lang: Lang }) {
 
         {/* Certificate Content */}
         <div className="relative flex flex-col items-center text-center space-y-5">
-          {/* Top Badge */}
-          <span className="rounded-full bg-amber-600 px-4 py-1 font-display text-[0.65rem] tracking-[0.25em] font-bold text-white uppercase shadow-sm">
-            Official Academy Certificate
-          </span>
+          {/* Official Academy Seal Logo */}
+          <div className="flex items-center gap-3">
+            <div className="relative h-14 w-14 sm:h-16 sm:w-16 rounded-full border-2 border-amber-500 bg-amber-950/20 p-0.5 shadow-md shadow-amber-900/20 ring-2 ring-amber-300/50">
+              <img
+                src={images.logo}
+                alt="Academy Emblem"
+                referrerPolicy="no-referrer"
+                className="h-full w-full rounded-full object-cover"
+              />
+            </div>
+            <span className="rounded-full bg-amber-600 px-4 py-1.5 font-display text-[0.65rem] tracking-[0.25em] font-bold text-white uppercase shadow-sm">
+              Official Academy Certificate
+            </span>
+          </div>
 
           {/* Certificate Title */}
           <h2 className="font-display text-2xl font-extrabold tracking-wide text-amber-950 sm:text-4xl">
@@ -199,12 +210,26 @@ export function CertificateView({ lang }: { lang: Lang }) {
           </div>
 
           {/* Signatures & Seals */}
-          <div className="mt-8 grid w-full grid-cols-2 gap-8 border-t border-amber-300/80 pt-6 text-start">
+          <div className="mt-8 grid w-full grid-cols-3 items-center gap-4 border-t border-amber-300/80 pt-6 text-start">
             <div>
               <p className="urdu text-lg font-bold text-amber-950">شعبۂ تعلیم و تربیت</p>
               <p className="text-[0.7rem] font-semibold text-stone-500 tracking-wider uppercase">
                 Academy Director
               </p>
+            </div>
+
+            <div className="flex flex-col items-center justify-center">
+              <div className="h-16 w-16 rounded-full border-2 border-amber-500/80 p-0.5 shadow-md ring-2 ring-amber-300/40">
+                <img
+                  src={images.logo}
+                  alt="Verified Seal"
+                  referrerPolicy="no-referrer"
+                  className="h-full w-full rounded-full object-cover"
+                />
+              </div>
+              <span className="mt-1 font-display text-[0.6rem] tracking-wider text-amber-800 font-bold uppercase">
+                Official Stamp
+              </span>
             </div>
 
             <div className="text-end">

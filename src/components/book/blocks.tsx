@@ -1,6 +1,7 @@
 import type { Block, Bi } from "@/data/book";
 import type { Lang } from "@/lib/store";
 import { strings } from "@/data/book";
+import { ArabicCounting100 } from "./ArabicCounting100";
 
 export function isUrdu(lang: Lang) {
   return lang === "ur";
@@ -223,6 +224,9 @@ export function BlockView({ block, lang }: { block: Block; lang: Lang }) {
           </table>
         </div>
       );
+
+    case "arabic-counting-100":
+      return <ArabicCounting100 lang={lang} />;
 
     default:
       return null;

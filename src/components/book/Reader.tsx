@@ -32,12 +32,13 @@ import {
   Palette,
   Check,
 } from "lucide-react";
-import { chapters, pages, strings, topicPageIndex } from "@/data/book";
+import { chapters, pages, strings, topicPageIndex, images } from "@/data/book";
 import { useBook } from "@/lib/store";
 import { PageView } from "./pages";
 import { isUrdu } from "./blocks";
 import { playFlip, playStars } from "@/lib/sound";
 import { DraggableRestorePills } from "./DraggableRestorePills";
+import { PdfDownloadModal } from "./PdfDownloadModal";
 
 const FlipBook = lazy(() => import("./FlipBook"));
 
@@ -45,7 +46,7 @@ const ui = {
   contents: { en: "Table of Contents", ur: "فہرستِ مضامین" },
   prev: { en: "Previous", ur: "پچھلا صفحہ" },
   next: { en: "Next", ur: "اگلا صفحہ" },
-  pdf: { en: "Save as PDF", ur: "پی ڈی ایف محفوظ کریں" },
+  pdf: { en: "Download PDF", ur: "پی ڈی ایف ڈاؤن لوڈ کریں" },
   print: { en: "Print", ur: "پرنٹ کریں" },
   full: { en: "Full Screen", ur: "پوری اسکرین" },
   zoomIn: { en: "Zoom In", ur: "بڑا کریں" },
@@ -128,12 +129,15 @@ export function Reader() {
   const brushSize = useBook((s) => s.brushSize);
   const setBrushSize = useBook((s) => s.setBrushSize);
   const clearCurrentPageDrawings = useBook((s) => s.clearCurrentPageDrawings);
+  const studentName = useBook((s) => s.studentName);
+  const setStudentName = useBook((s) => s.setStudentName);
 
   const [drawer, setDrawer] = useState(false);
   const [full, setFull] = useState(false);
   const [exporting, setExporting] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [jumpPageInput, setJumpPageInput] = useState<string>("");
+  const [isPdfModalOpen, setIsPdfModalOpen] = useState(false);
 
   const shellRef = useRef<HTMLDivElement | null>(null);
   const printRef = useRef<HTMLDivElement | null>(null);
@@ -233,8 +237,7 @@ export function Reader() {
   };
 
   const downloadPdf = () => {
-    // Uses the browser's native high-resolution vector PDF printing engine
-    window.print();
+    setIsPdfModalOpen(true);
   };
 
   const totalQuizStars = Object.values(scores).reduce((sum, s) => sum + s.stars, 0);
@@ -265,18 +268,26 @@ export function Reader() {
                 </span>
               </button>
 
-              <div className="hidden sm:flex flex-col ms-2" dir={ur ? "rtl" : "ltr"}>
-                <div className="flex items-center gap-1.5">
-                  <GraduationCap className="h-4 w-4 text-amber-700" />
-                  <span
-                    className={`text-xs font-bold text-amber-900 ${ur ? "urdu" : "font-display tracking-wide"}`}
-                  >
-                    {ui.academyName[lang]}
+              {/* App Logo & Academy Brand */}
+              <div className="flex items-center gap-2 ms-1" dir={ur ? "rtl" : "ltr"}>
+                <img
+                  src={images.logo}
+                  alt="Ikhlaqiat-o-Ibadat Logo"
+                  referrerPolicy="no-referrer"
+                  className="h-8 w-8 rounded-full border border-amber-400/90 shadow-xs object-cover shrink-0 ring-1 ring-amber-300/60"
+                />
+                <div className="hidden sm:flex flex-col">
+                  <div className="flex items-center gap-1">
+                    <span
+                      className={`text-xs font-bold text-amber-900 ${ur ? "urdu" : "font-display tracking-wide"}`}
+                    >
+                      {ui.academyName[lang]}
+                    </span>
+                  </div>
+                  <span className={`text-[0.65rem] text-stone-600 font-medium ${ur ? "urdu" : ""}`}>
+                    {strings.tagline[lang]}
                   </span>
                 </div>
-                <span className={`text-[0.65rem] text-stone-600 font-medium ${ur ? "urdu" : ""}`}>
-                  {strings.tagline[lang]}
-                </span>
               </div>
             </div>
 
@@ -375,8 +386,29 @@ export function Reader() {
               </div>
             </div>
 
-            {/* Right: Controls (Language, Sound, Zoom, Fullscreen, PDF, Hide Bar) */}
+            {/* Right: Controls (Student Name, Language, Sound, Zoom, Fullscreen, PDF, Hide Bar) */}
             <div className="flex items-center gap-1.5 flex-wrap">
+              {/* Student Name Input */}
+              <div
+                className="hidden lg:flex items-center gap-1.5 rounded-lg border border-amber-300 bg-white px-2 py-1 shadow-2xs"
+                dir={ur ? "rtl" : "ltr"}
+              >
+                <GraduationCap className="h-3.5 w-3.5 text-amber-700 shrink-0" />
+                <span
+                  className={`text-[0.68rem] font-bold text-amber-950 whitespace-nowrap ${ur ? "urdu" : ""}`}
+                >
+                  {ur ? "طالب علم:" : "Student:"}
+                </span>
+                <input
+                  type="text"
+                  value={studentName}
+                  onChange={(e) => setStudentName(e.target.value)}
+                  placeholder={ur ? "نام لکھیں…" : "Enter name…"}
+                  className="w-20 sm:w-24 rounded border border-amber-200 bg-amber-50/50 px-1.5 py-0.5 text-xs font-bold text-amber-950 focus:border-amber-600 focus:outline-none"
+                  title={ur ? "طالب علم کا نام درج کریں" : "Enter student name"}
+                />
+              </div>
+
               {/* Language Switch */}
               <div className="flex overflow-hidden rounded-lg border border-amber-300 bg-white shadow-xs">
                 {(["ur", "en"] as const).map((l) => (
@@ -859,11 +891,23 @@ export function Reader() {
             dir={ur ? "rtl" : "ltr"}
           >
             <div className="flex items-center justify-between border-b border-amber-200 bg-amber-50/80 px-5 py-4">
-              <div className="flex items-center gap-2">
-                <BookOpen className="h-5 w-5 text-amber-700" />
-                <h2 className={`text-lg font-bold text-amber-950 ${ur ? "urdu" : "font-display"}`}>
-                  {strings.toc[lang]}
-                </h2>
+              <div className="flex items-center gap-2.5">
+                <img
+                  src={images.logo}
+                  alt="App Logo"
+                  referrerPolicy="no-referrer"
+                  className="h-8 w-8 rounded-full border border-amber-400/90 shadow-xs object-cover shrink-0 ring-1 ring-amber-300/50"
+                />
+                <div>
+                  <h2
+                    className={`text-base font-bold text-amber-950 leading-tight ${ur ? "urdu" : "font-display"}`}
+                  >
+                    {strings.toc[lang]}
+                  </h2>
+                  <p className="text-[0.65rem] text-stone-600 font-medium">
+                    {ui.academyName[lang]}
+                  </p>
+                </div>
               </div>
               <button
                 type="button"
@@ -957,6 +1001,19 @@ export function Reader() {
                 <Award className="h-4 w-4 text-amber-600" />
                 <span className={ur ? "urdu" : ""}>{ui.certificate[lang]}</span>
               </button>
+
+              {/* PDF Download in Drawer */}
+              <button
+                type="button"
+                onClick={() => {
+                  setDrawer(false);
+                  setIsPdfModalOpen(true);
+                }}
+                className="w-full flex items-center justify-center gap-2 rounded-xl border border-emerald-400 bg-emerald-50 p-3 text-xs font-bold text-emerald-950 hover:bg-emerald-100 shadow-xs transition-all cursor-pointer"
+              >
+                <Download className="h-4 w-4 text-emerald-700" />
+                <span className={ur ? "urdu" : ""}>{ui.pdf[lang]}</span>
+              </button>
             </div>
 
             <div className="border-t border-amber-200 bg-amber-50/60 px-5 py-3">
@@ -973,6 +1030,16 @@ export function Reader() {
           </aside>
         </div>
       )}
+
+      {/* ------------------------------------------------------------- */}
+      {/* PDF DOWNLOAD MODAL DIALOG                                     */}
+      {/* ------------------------------------------------------------- */}
+      <PdfDownloadModal
+        isOpen={isPdfModalOpen}
+        onClose={() => setIsPdfModalOpen(false)}
+        lang={lang}
+        currentPage={page}
+      />
 
       {/* ------------------------------------------------------------- */}
       {/* PRINT / PDF EXPORT CONTAINER                                  */}
