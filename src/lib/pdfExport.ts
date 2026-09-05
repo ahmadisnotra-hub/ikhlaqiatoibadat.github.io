@@ -1,5 +1,3 @@
-import html2pdf from "html2pdf.js";
-
 export interface PdfExportProgress {
   status: "idle" | "rendering" | "generating" | "completed" | "error";
   percent: number;
@@ -39,6 +37,8 @@ export async function downloadElementAsPdf(
   filename: string,
   onProgress?: (progress: PdfExportProgress) => void,
 ): Promise<void> {
+  if (typeof window === "undefined") return;
+
   try {
     onProgress?.({
       status: "rendering",
@@ -53,6 +53,15 @@ export async function downloadElementAsPdf(
       percent: 65,
       message: "پی ڈی ایف فائل لکھی جا رہی ہے… (Rendering PDF…)",
     });
+
+    // Dynamic import to prevent html2pdf from executing during SSR or bundle evaluation
+    const html2pdfModule = await import("html2pdf.js");
+    interface Html2PdfWorker {
+      set: (opt: unknown) => Html2PdfWorker;
+      from: (element: HTMLElement) => Html2PdfWorker;
+      save: () => Promise<void>;
+    }
+    const html2pdf = (html2pdfModule.default ?? html2pdfModule) as unknown as () => Html2PdfWorker;
 
     await html2pdf().set(opt).from(element).save();
 

@@ -1,3 +1,8 @@
+// Ensure self is defined in Node.js environment during SSR
+if (typeof globalThis.self === "undefined") {
+  (globalThis as unknown as { self: typeof globalThis }).self = globalThis;
+}
+
 import { createStart, createCsrfMiddleware, createMiddleware } from "@tanstack/react-start";
 
 import { renderErrorPage } from "./lib/error-page";

@@ -1,3 +1,8 @@
+// Ensure self is defined in Node.js environment during SSR to avoid ReferenceError: self is not defined
+if (typeof globalThis.self === "undefined") {
+  (globalThis as unknown as { self: typeof globalThis }).self = globalThis;
+}
+
 import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";

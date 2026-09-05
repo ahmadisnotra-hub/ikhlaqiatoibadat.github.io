@@ -121,6 +121,31 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              if (typeof window !== "undefined") {
+                try {
+                  var p = window;
+                  while (p) {
+                    var desc = Object.getOwnPropertyDescriptor(p, "fetch");
+                    if (desc && desc.get && !desc.set) {
+                      var curFetch = desc.get.call(window);
+                      Object.defineProperty(p, "fetch", {
+                        get: function() { return curFetch; },
+                        set: function(v) { curFetch = v; },
+                        configurable: true,
+                        enumerable: true
+                      });
+                      break;
+                    }
+                    p = Object.getPrototypeOf(p);
+                  }
+                } catch (e) {}
+              }
+            `,
+          }}
+        />
         <HeadContent />
       </head>
       <body suppressHydrationWarning>

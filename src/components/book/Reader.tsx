@@ -38,9 +38,11 @@ import { PageView } from "./pages";
 import { isUrdu } from "./blocks";
 import { playFlip, playStars } from "@/lib/sound";
 import { DraggableRestorePills } from "./DraggableRestorePills";
-import { PdfDownloadModal } from "./PdfDownloadModal";
 
 const FlipBook = lazy(() => import("./FlipBook"));
+const PdfDownloadModal = lazy(() =>
+  import("./PdfDownloadModal").then((m) => ({ default: m.PdfDownloadModal })),
+);
 
 const ui = {
   contents: { en: "Table of Contents", ur: "فہرستِ مضامین" },
@@ -1034,12 +1036,16 @@ export function Reader() {
       {/* ------------------------------------------------------------- */}
       {/* PDF DOWNLOAD MODAL DIALOG                                     */}
       {/* ------------------------------------------------------------- */}
-      <PdfDownloadModal
-        isOpen={isPdfModalOpen}
-        onClose={() => setIsPdfModalOpen(false)}
-        lang={lang}
-        currentPage={page}
-      />
+      {isPdfModalOpen && (
+        <Suspense fallback={null}>
+          <PdfDownloadModal
+            isOpen={isPdfModalOpen}
+            onClose={() => setIsPdfModalOpen(false)}
+            lang={lang}
+            currentPage={page}
+          />
+        </Suspense>
+      )}
 
       {/* ------------------------------------------------------------- */}
       {/* PRINT / PDF EXPORT CONTAINER                                  */}

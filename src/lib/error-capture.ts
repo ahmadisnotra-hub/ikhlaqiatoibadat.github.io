@@ -1,3 +1,37 @@
+// Ensure self is defined in Node.js environment during SSR
+if (typeof globalThis.self === "undefined") {
+  (globalThis as unknown as { self: typeof globalThis }).self = globalThis;
+}
+
+// Safely ensure window.fetch can be assigned by third-party packages in browser environments
+// where window or its prototype might expose a getter-only fetch property
+if (typeof window !== "undefined") {
+  try {
+    let p: unknown = window;
+    while (p) {
+      const desc = Object.getOwnPropertyDescriptor(p, "fetch");
+      if (desc && desc.get && !desc.set) {
+        let currentFetch = desc.get.call(window);
+        Object.defineProperty(p, "fetch", {
+          get() {
+            return currentFetch;
+          },
+          set(v) {
+            currentFetch = v;
+          },
+          configurable: true,
+          enumerable: true,
+        });
+        break;
+      }
+      p = Object.getPrototypeOf(p);
+    }
+  } catch (e) {
+    // Ignore restricted property errors
+    void e;
+  }
+}
+
 // Captures the original Error out-of-band so server.ts can recover the stack
 // when h3 has already swallowed the throw into a generic 500 Response.
 
