@@ -245,13 +245,13 @@ export function Reader() {
   return (
     <div
       ref={shellRef}
-      className="min-h-screen bg-[#F3EFE6] text-[#2C2416] transition-colors duration-200"
+      className="min-h-screen bg-[#F5F1E8] text-[#132E23] transition-colors duration-200"
     >
       {/* ------------------------------------------------------------- */}
       {/* 1. TOP FEATURE BAR (Brand, Language, ViewMode, Audio, PDF)    */}
       {/* ------------------------------------------------------------- */}
       {!hideTopBar && (
-        <header className="no-print sticky top-0 z-40 border-b border-amber-300/80 bg-amber-50/95 backdrop-blur-md shadow-sm transition-all">
+        <header className="no-print sticky top-0 z-40 border-b border-[#C59A3F]/50 bg-gradient-to-r from-[#0C3527] via-[#0F4231] to-[#0C3527] text-[#FAF7F2] backdrop-blur-md shadow-md transition-all">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-3 py-2">
             {/* Left: Brand & Contents Drawer Button */}
             <div className="flex items-center gap-2">
@@ -260,9 +260,9 @@ export function Reader() {
                 onClick={() => setDrawer(true)}
                 title={ui.contents[lang]}
                 aria-label={ui.contents[lang]}
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-amber-300 bg-white px-3 text-xs font-bold text-amber-950 shadow-xs hover:bg-amber-100/70 hover:border-amber-400 transition-all cursor-pointer"
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#C59A3F]/60 bg-[#134E39] px-3 text-xs font-bold text-[#FDF4DE] shadow-xs hover:bg-[#1A6248] hover:border-[#E5C158] transition-all cursor-pointer"
               >
-                <BookOpen className="h-4 w-4 text-amber-700" />
+                <BookOpen className="h-4 w-4 text-[#E5C158]" />
                 <span className={ur ? "urdu text-sm" : "font-display tracking-wider"}>
                   {ui.contents[lang]}
                 </span>
@@ -274,17 +274,17 @@ export function Reader() {
                   src={images.logo}
                   alt="Ikhlaqiat-o-Ibadat Logo"
                   referrerPolicy="no-referrer"
-                  className="h-8 w-8 rounded-full border border-amber-400/90 shadow-xs object-cover shrink-0 ring-1 ring-amber-300/60"
+                  className="h-8 w-8 rounded-full border border-[#C59A3F] shadow-xs object-cover shrink-0 ring-1 ring-[#E5C158]/60"
                 />
                 <div className="hidden sm:flex flex-col">
                   <div className="flex items-center gap-1">
                     <span
-                      className={`text-xs font-bold text-amber-900 ${ur ? "urdu" : "font-display tracking-wide"}`}
+                      className={`text-xs font-bold text-[#FDF4DE] ${ur ? "urdu" : "font-display tracking-wide"}`}
                     >
                       {ui.academyName[lang]}
                     </span>
                   </div>
-                  <span className={`text-[0.65rem] text-stone-600 font-medium ${ur ? "urdu" : ""}`}>
+                  <span className={`text-[0.65rem] text-[#C59A3F] font-medium ${ur ? "urdu" : ""}`}>
                     {strings.tagline[lang]}
                   </span>
                 </div>
@@ -294,15 +294,15 @@ export function Reader() {
             {/* Center: Reading Mode & Drawing Tools */}
             <div className="flex items-center gap-2 flex-wrap">
               {/* Reading Mode Switcher */}
-              <div className="flex items-center gap-1 rounded-xl border border-amber-200 bg-white p-1 shadow-xs">
+              <div className="flex items-center gap-1 rounded-xl border border-[#C59A3F]/40 bg-[#08261C] p-1 shadow-xs">
                 <button
                   type="button"
                   onClick={() => setViewMode("scroll")}
                   title={ui.scrollMode[lang]}
                   className={`flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-semibold transition-all cursor-pointer ${
                     viewMode === "scroll"
-                      ? "bg-amber-600 text-white shadow-xs"
-                      : "text-stone-700 hover:bg-amber-50"
+                      ? "bg-[#C59A3F] text-[#0C3527] font-bold shadow-xs"
+                      : "text-[#D5E5DE] hover:bg-[#14533E]/70"
                   }`}
                 >
                   <FileText className="h-3.5 w-3.5" />
@@ -317,8 +317,8 @@ export function Reader() {
                   title={ui.flipMode[lang]}
                   className={`flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-semibold transition-all cursor-pointer ${
                     viewMode === "flip"
-                      ? "bg-amber-600 text-white shadow-xs"
-                      : "text-stone-700 hover:bg-amber-50"
+                      ? "bg-[#C59A3F] text-[#0C3527] font-bold shadow-xs"
+                      : "text-[#D5E5DE] hover:bg-[#14533E]/70"
                   }`}
                 >
                   <BookOpen className="h-3.5 w-3.5" />
@@ -329,7 +329,7 @@ export function Reader() {
               </div>
 
               {/* Drawing Tools (Pencil, Highlighter, Eraser) */}
-              <div className="flex items-center gap-1 rounded-xl border border-amber-300 bg-white p-1 shadow-xs">
+              <div className="flex items-center gap-1 rounded-xl border border-[#C59A3F]/40 bg-[#08261C] p-1 shadow-xs">
                 {/* Pencil Button */}
                 <button
                   type="button"
@@ -340,8 +340,8 @@ export function Reader() {
                   title={ui.pencil[lang]}
                   className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-bold transition-all cursor-pointer ${
                     activeTool === "pencil"
-                      ? "bg-amber-700 text-white shadow-xs ring-2 ring-amber-400"
-                      : "text-stone-700 hover:bg-amber-100/70"
+                      ? "bg-[#C59A3F] text-[#0C3527] shadow-xs ring-2 ring-[#E5C158]"
+                      : "text-[#D5E5DE] hover:bg-[#14533E]/70"
                   }`}
                 >
                   <Pencil className="h-3.5 w-3.5" />
@@ -358,8 +358,8 @@ export function Reader() {
                   title={ui.highlighter[lang]}
                   className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-bold transition-all cursor-pointer ${
                     activeTool === "highlighter"
-                      ? "bg-amber-400 text-stone-950 shadow-xs ring-2 ring-amber-300 font-extrabold"
-                      : "text-stone-700 hover:bg-amber-100/70"
+                      ? "bg-[#E5C158] text-[#0C3527] shadow-xs ring-2 ring-[#C59A3F] font-extrabold"
+                      : "text-[#D5E5DE] hover:bg-[#14533E]/70"
                   }`}
                 >
                   <Highlighter className="h-3.5 w-3.5" />
@@ -376,8 +376,8 @@ export function Reader() {
                   title={ui.eraser[lang]}
                   className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-bold transition-all cursor-pointer ${
                     activeTool === "eraser"
-                      ? "bg-stone-800 text-white shadow-xs ring-2 ring-stone-400"
-                      : "text-stone-700 hover:bg-amber-100/70"
+                      ? "bg-[#2D3E35] text-white shadow-xs ring-2 ring-[#C59A3F]"
+                      : "text-[#D5E5DE] hover:bg-[#14533E]/70"
                   }`}
                 >
                   <Eraser className="h-3.5 w-3.5" />
@@ -390,12 +390,12 @@ export function Reader() {
             <div className="flex items-center gap-1.5 flex-wrap">
               {/* Student Name Input */}
               <div
-                className="hidden lg:flex items-center gap-1.5 rounded-lg border border-amber-300 bg-white px-2 py-1 shadow-2xs"
+                className="hidden lg:flex items-center gap-1.5 rounded-lg border border-[#C59A3F]/50 bg-[#0A2C20] px-2 py-1 shadow-2xs"
                 dir={ur ? "rtl" : "ltr"}
               >
-                <GraduationCap className="h-3.5 w-3.5 text-amber-700 shrink-0" />
+                <GraduationCap className="h-3.5 w-3.5 text-[#E5C158] shrink-0" />
                 <span
-                  className={`text-[0.68rem] font-bold text-amber-950 whitespace-nowrap ${ur ? "urdu" : ""}`}
+                  className={`text-[0.68rem] font-bold text-[#FDF4DE] whitespace-nowrap ${ur ? "urdu" : ""}`}
                 >
                   {ur ? "طالب علم:" : "Student:"}
                 </span>
@@ -404,13 +404,13 @@ export function Reader() {
                   value={studentName}
                   onChange={(e) => setStudentName(e.target.value)}
                   placeholder={ur ? "نام لکھیں…" : "Enter name…"}
-                  className="w-20 sm:w-24 rounded border border-amber-200 bg-amber-50/50 px-1.5 py-0.5 text-xs font-bold text-amber-950 focus:border-amber-600 focus:outline-none"
+                  className="w-20 sm:w-24 rounded border border-[#C59A3F]/40 bg-[#134E39] px-1.5 py-0.5 text-xs font-bold text-[#FDF4DE] placeholder:text-[#A3BDB1] focus:border-[#E5C158] focus:outline-none"
                   title={ur ? "طالب علم کا نام درج کریں" : "Enter student name"}
                 />
               </div>
 
               {/* Language Switch */}
-              <div className="flex overflow-hidden rounded-lg border border-amber-300 bg-white shadow-xs">
+              <div className="flex overflow-hidden rounded-lg border border-[#C59A3F]/50 bg-[#08261C] shadow-xs">
                 {(["ur", "en"] as const).map((l) => (
                   <button
                     key={l}
@@ -418,8 +418,8 @@ export function Reader() {
                     onClick={() => setLang(l)}
                     className={`h-8 px-2.5 text-xs font-bold transition-colors cursor-pointer ${
                       lang === l
-                        ? "bg-amber-700 text-white"
-                        : "text-stone-700 hover:bg-amber-100/50"
+                        ? "bg-[#C59A3F] text-[#0C3527] font-bold"
+                        : "text-[#D5E5DE] hover:bg-[#14533E]/70"
                     } ${l === "ur" ? "urdu" : "font-display"}`}
                   >
                     {l === "ur" ? "اردو" : "EN"}
@@ -433,8 +433,8 @@ export function Reader() {
                 onClick={() => setSoundEnabled(!soundEnabled)}
                 title={soundEnabled ? "Mute sound" : "Enable sound"}
                 aria-label="Toggle sound"
-                className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border border-amber-200 bg-white transition-all cursor-pointer hover:bg-amber-50 ${
-                  soundEnabled ? "text-amber-700" : "text-stone-400"
+                className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#C59A3F]/40 bg-[#134E39] transition-all cursor-pointer hover:bg-[#1A6248] ${
+                  soundEnabled ? "text-[#E5C158]" : "text-[#7B9E90]"
                 }`}
               >
                 {soundEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
@@ -446,7 +446,7 @@ export function Reader() {
                 onClick={() => setZoom(zoom - 0.1)}
                 title={ui.zoomOut[lang]}
                 aria-label={ui.zoomOut[lang]}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-amber-200 bg-white text-stone-700 hover:bg-amber-50 cursor-pointer"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#C59A3F]/40 bg-[#134E39] text-[#FDF4DE] hover:bg-[#1A6248] cursor-pointer"
               >
                 <ZoomOut className="h-4 w-4" />
               </button>
@@ -455,7 +455,7 @@ export function Reader() {
                 onClick={() => setZoom(zoom + 0.1)}
                 title={ui.zoomIn[lang]}
                 aria-label={ui.zoomIn[lang]}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-amber-200 bg-white text-stone-700 hover:bg-amber-50 cursor-pointer"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#C59A3F]/40 bg-[#134E39] text-[#FDF4DE] hover:bg-[#1A6248] cursor-pointer"
               >
                 <ZoomIn className="h-4 w-4" />
               </button>
@@ -466,7 +466,7 @@ export function Reader() {
                 onClick={toggleFull}
                 title={ui.full[lang]}
                 aria-label={ui.full[lang]}
-                className="hidden sm:inline-flex h-8 w-8 items-center justify-center rounded-lg border border-amber-200 bg-white text-stone-700 hover:bg-amber-50 cursor-pointer"
+                className="hidden sm:inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#C59A3F]/40 bg-[#134E39] text-[#FDF4DE] hover:bg-[#1A6248] cursor-pointer"
               >
                 {full ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
               </button>
@@ -476,7 +476,7 @@ export function Reader() {
                 type="button"
                 onClick={downloadPdf}
                 title={ui.pdf[lang]}
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-emerald-300 bg-emerald-600 px-2.5 text-xs font-bold text-white shadow-xs hover:bg-emerald-700 transition-all cursor-pointer"
+                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#E5C158] bg-gradient-to-r from-[#C59A3F] to-[#9E7728] px-2.5 text-xs font-bold text-[#0C3527] shadow-xs hover:brightness-110 transition-all cursor-pointer"
               >
                 {exporting ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -492,9 +492,9 @@ export function Reader() {
                 onClick={() => setHideTopBar(true)}
                 title={ui.hideTop[lang]}
                 aria-label={ui.hideTop[lang]}
-                className="inline-flex h-8 items-center gap-1 rounded-lg border border-stone-300 bg-white px-2 text-[0.7rem] font-medium text-stone-600 hover:bg-stone-100 hover:text-stone-900 transition-all cursor-pointer"
+                className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#C59A3F]/30 bg-[#134E39]/80 px-2 text-[0.7rem] font-medium text-[#D5E5DE] hover:bg-[#1A6248] transition-all cursor-pointer"
               >
-                <EyeOff className="h-3.5 w-3.5 text-stone-500" />
+                <EyeOff className="h-3.5 w-3.5 text-[#C59A3F]" />
                 <span className="hidden lg:inline">{ui.hideTop[lang]}</span>
               </button>
             </div>
@@ -506,14 +506,14 @@ export function Reader() {
       {/* 1.5 ACTIVE DRAWING TOOL PALETTE BAR                           */}
       {/* ------------------------------------------------------------- */}
       {activeTool !== "none" && (
-        <div className="no-print sticky top-[52px] z-35 border-b border-amber-300 bg-amber-100/95 px-3 py-1.5 shadow-sm backdrop-blur-md">
+        <div className="no-print sticky top-[52px] z-35 border-b border-[#C59A3F]/50 bg-gradient-to-r from-[#0C3527] via-[#0F4231] to-[#0C3527] px-3 py-1.5 shadow-md backdrop-blur-md text-[#FAF7F2]">
           <div
             className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2"
             dir={ur ? "rtl" : "ltr"}
           >
             {/* Left: Active Tool Info */}
             <div className="flex items-center gap-2">
-              <span className="flex items-center gap-1.5 rounded-lg bg-amber-800 px-2.5 py-1 text-xs font-bold text-white shadow-xs">
+              <span className="flex items-center gap-1.5 rounded-lg bg-[#C59A3F] px-2.5 py-1 text-xs font-bold text-[#0C3527] shadow-xs">
                 {activeTool === "pencil" && <Pencil className="h-3.5 w-3.5" />}
                 {activeTool === "highlighter" && <Highlighter className="h-3.5 w-3.5" />}
                 {activeTool === "eraser" && <Eraser className="h-3.5 w-3.5" />}
@@ -524,7 +524,7 @@ export function Reader() {
                 </span>
               </span>
               <span
-                className={`text-[0.75rem] font-medium text-amber-950 hidden sm:inline ${ur ? "urdu" : ""}`}
+                className={`text-[0.75rem] font-medium text-[#FDF4DE] hidden sm:inline ${ur ? "urdu" : ""}`}
               >
                 {ui.drawingActiveHint[lang]}
               </span>
@@ -534,7 +534,7 @@ export function Reader() {
             <div className="flex items-center gap-2 flex-wrap">
               {/* Colors for Pencil */}
               {activeTool === "pencil" && (
-                <div className="flex items-center gap-1.5 rounded-lg bg-white p-1 border border-amber-300 shadow-xs">
+                <div className="flex items-center gap-1.5 rounded-lg bg-[#08261C] p-1 border border-[#C59A3F]/40 shadow-xs">
                   {PENCIL_COLORS.map((c) => (
                     <button
                       key={c.id}
@@ -543,7 +543,7 @@ export function Reader() {
                       title={c.name[lang]}
                       className={`h-6 w-6 rounded-full transition-transform cursor-pointer flex items-center justify-center ${
                         pencilColor === c.id
-                          ? "scale-110 ring-2 ring-amber-600 shadow-xs"
+                          ? "scale-110 ring-2 ring-[#E5C158] shadow-xs"
                           : "opacity-80 hover:opacity-100 hover:scale-105"
                       }`}
                       style={{ backgroundColor: c.id }}
@@ -558,7 +558,7 @@ export function Reader() {
 
               {/* Colors for Highlighter */}
               {activeTool === "highlighter" && (
-                <div className="flex items-center gap-1.5 rounded-lg bg-white p-1 border border-amber-300 shadow-xs">
+                <div className="flex items-center gap-1.5 rounded-lg bg-[#08261C] p-1 border border-[#C59A3F]/40 shadow-xs">
                   {HIGHLIGHTER_COLORS.map((c) => (
                     <button
                       key={c.id}
@@ -567,7 +567,7 @@ export function Reader() {
                       title={c.name[lang]}
                       className={`h-6 w-6 rounded-full transition-transform cursor-pointer flex items-center justify-center ${
                         highlighterColor === c.id
-                          ? "scale-110 ring-2 ring-amber-600 shadow-xs"
+                          ? "scale-110 ring-2 ring-[#E5C158] shadow-xs"
                           : "opacity-80 hover:opacity-100 hover:scale-105"
                       }`}
                       style={{ backgroundColor: c.id }}
@@ -581,7 +581,7 @@ export function Reader() {
               )}
 
               {/* Stroke Size */}
-              <div className="flex items-center gap-1 rounded-lg bg-white p-0.5 border border-amber-300 shadow-xs">
+              <div className="flex items-center gap-1 rounded-lg bg-[#08261C] p-0.5 border border-[#C59A3F]/40 shadow-xs">
                 {[
                   { size: 2, label: ur ? "باریک" : "Fine" },
                   { size: 4, label: ur ? "درمیانہ" : "Med" },
@@ -593,8 +593,8 @@ export function Reader() {
                     onClick={() => setBrushSize(b.size)}
                     className={`px-2 py-0.5 rounded text-[0.7rem] font-bold transition-colors cursor-pointer ${
                       brushSize === b.size
-                        ? "bg-amber-700 text-white shadow-xs"
-                        : "text-stone-700 hover:bg-amber-100"
+                        ? "bg-[#C59A3F] text-[#0C3527] shadow-xs font-bold"
+                        : "text-[#D5E5DE] hover:bg-[#14533E]"
                     }`}
                   >
                     {b.label}
@@ -610,7 +610,7 @@ export function Reader() {
                   playStars();
                 }}
                 title={ui.clearDrawings[lang]}
-                className="inline-flex items-center gap-1 rounded-lg border border-rose-300 bg-white px-2.5 py-1 text-xs font-bold text-rose-700 hover:bg-rose-50 transition-all cursor-pointer shadow-xs"
+                className="inline-flex items-center gap-1 rounded-lg border border-rose-400/60 bg-[#134E39] px-2.5 py-1 text-xs font-bold text-rose-300 hover:bg-rose-950/40 transition-all cursor-pointer shadow-xs"
               >
                 <Trash2 className="h-3.5 w-3.5" />
                 <span className={ur ? "urdu text-xs" : ""}>{ui.clearDrawings[lang]}</span>
@@ -624,7 +624,7 @@ export function Reader() {
                   playFlip();
                 }}
                 title={ui.doneDrawing[lang]}
-                className="inline-flex items-center gap-1 rounded-lg border border-amber-500 bg-amber-700 px-2.5 py-1 text-xs font-bold text-white hover:bg-amber-800 transition-all cursor-pointer shadow-xs"
+                className="inline-flex items-center gap-1 rounded-lg border border-[#E5C158] bg-[#C59A3F] px-2.5 py-1 text-xs font-bold text-[#0C3527] hover:brightness-110 transition-all cursor-pointer shadow-xs"
               >
                 <X className="h-3.5 w-3.5" />
                 <span className={ur ? "urdu text-xs" : ""}>{ui.doneDrawing[lang]}</span>
@@ -641,7 +641,7 @@ export function Reader() {
         <div
           className={`no-print sticky ${
             hideTopBar ? "top-0" : activeTool !== "none" ? "top-[96px]" : "top-[52px]"
-          } z-30 border-b border-amber-200/80 bg-white/95 px-3 py-2 shadow-xs backdrop-blur-sm transition-all`}
+          } z-30 border-b border-[#C59A3F]/40 bg-[#FAF7F2]/95 px-3 py-2 shadow-xs backdrop-blur-sm transition-all`}
         >
           <div
             className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2.5"
@@ -650,14 +650,14 @@ export function Reader() {
             {/* Topic Jump Dropdown */}
             <div className="flex items-center gap-2 flex-1 min-w-[240px]">
               <span
-                className={`text-xs font-bold text-stone-700 whitespace-nowrap ${ur ? "urdu" : ""}`}
+                className={`text-xs font-bold text-[#0C3527] whitespace-nowrap ${ur ? "urdu" : ""}`}
               >
                 {ui.jumpTo[lang]}
               </span>
               <select
                 value={page}
                 onChange={(e) => goToPage(Number(e.target.value))}
-                className="w-full max-w-sm rounded-lg border border-amber-300 bg-amber-50/50 px-2.5 py-1.5 text-xs font-semibold text-stone-800 shadow-xs focus:border-amber-500 focus:outline-hidden cursor-pointer"
+                className="w-full max-w-sm rounded-lg border border-[#C59A3F]/50 bg-white px-2.5 py-1.5 text-xs font-semibold text-[#132E23] shadow-xs focus:border-[#C59A3F] focus:outline-hidden cursor-pointer"
                 dir={ur ? "rtl" : "ltr"}
               >
                 <option value={0}>{lang === "en" ? "Cover Page" : "سرورق کتاب"}</option>
@@ -688,18 +688,18 @@ export function Reader() {
               <button
                 type="button"
                 onClick={() => goToPage(topicPageIndex("quran-lab"))}
-                className="inline-flex items-center gap-1 rounded-full border border-sky-300 bg-sky-50 px-2.5 py-1 text-[0.7rem] font-bold text-sky-800 hover:bg-sky-100 transition-all cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-full border border-[#34A079] bg-[#EBF6F1] px-2.5 py-1 text-[0.7rem] font-bold text-[#0E3D2D] hover:bg-[#D5EFE4] transition-all cursor-pointer"
               >
-                <Sparkles className="h-3 w-3 text-sky-600" />
+                <Sparkles className="h-3 w-3 text-[#134E39]" />
                 <span>{ui.quranLab[lang]}</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => goToPage(topicPageIndex("certificate"))}
-                className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-50 px-2.5 py-1 text-[0.7rem] font-bold text-amber-800 hover:bg-amber-100 transition-all cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-full border border-[#C59A3F] bg-[#FDF4DE] px-2.5 py-1 text-[0.7rem] font-bold text-[#7A5B12] hover:bg-[#F9E8BD] transition-all cursor-pointer"
               >
-                <Award className="h-3 w-3 text-amber-600" />
+                <Award className="h-3 w-3 text-[#C59A3F]" />
                 <span>{ui.certificate[lang]}</span>
               </button>
             </div>
@@ -711,16 +711,16 @@ export function Reader() {
                 onClick={() => goToPage(page - 1)}
                 disabled={page <= 0}
                 title={ui.prev[lang]}
-                className="inline-flex h-8 items-center gap-1 rounded-lg border border-amber-300 bg-white px-2.5 text-xs font-semibold text-stone-700 shadow-xs hover:bg-amber-50 disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer"
+                className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#C59A3F]/40 bg-white px-2.5 text-xs font-semibold text-[#132E23] shadow-xs hover:bg-[#FDF4DE] disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer"
               >
                 <ChevronLeft className="h-4 w-4" />
                 <span className="hidden sm:inline">{ui.prev[lang]}</span>
               </button>
 
-              <div className="flex items-center gap-1 rounded-lg bg-amber-50 px-2 py-1 border border-amber-200">
-                <span className="text-xs font-bold text-amber-950">{page + 1}</span>
-                <span className="text-xs text-stone-500">/</span>
-                <span className="text-xs text-stone-600 font-semibold">{pages.length}</span>
+              <div className="flex items-center gap-1 rounded-lg bg-[#EBF6F1] px-2 py-1 border border-[#34A079]/30">
+                <span className="text-xs font-bold text-[#0C3527]">{page + 1}</span>
+                <span className="text-xs text-stone-400">/</span>
+                <span className="text-xs text-[#134E39] font-semibold">{pages.length}</span>
               </div>
 
               <button
@@ -728,7 +728,7 @@ export function Reader() {
                 onClick={() => goToPage(page + 1)}
                 disabled={page >= pages.length - 1}
                 title={ui.next[lang]}
-                className="inline-flex h-8 items-center gap-1 rounded-lg border border-amber-300 bg-white px-2.5 text-xs font-semibold text-stone-700 shadow-xs hover:bg-amber-50 disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer"
+                className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#C59A3F]/40 bg-white px-2.5 text-xs font-semibold text-[#132E23] shadow-xs hover:bg-[#FDF4DE] disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer"
               >
                 <span className="hidden sm:inline">{ui.next[lang]}</span>
                 <ChevronRight className="h-4 w-4" />
@@ -740,7 +740,7 @@ export function Reader() {
                 onClick={() => setHideJumpBar(true)}
                 title={ui.hideJump[lang]}
                 aria-label={ui.hideJump[lang]}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-stone-200 bg-white text-stone-500 hover:bg-stone-100 hover:text-stone-800 transition-all cursor-pointer ms-1"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-stone-200 bg-white text-stone-500 hover:bg-[#FDF4DE] hover:text-[#0C3527] transition-all cursor-pointer ms-1"
               >
                 <EyeOff className="h-3.5 w-3.5" />
               </button>
@@ -885,26 +885,26 @@ export function Reader() {
             className="absolute inset-0 bg-stone-900/60 backdrop-blur-xs cursor-pointer"
           />
           <aside
-            className={`relative flex h-full w-[min(90vw,380px)] flex-col bg-[#FFFDF9] text-stone-900 shadow-2xl border-e border-amber-200 ${
+            className={`relative flex h-full w-[min(90vw,380px)] flex-col bg-[#FFFDF9] text-[#132E23] shadow-2xl border-e border-[#C59A3F]/50 ${
               ur ? "ms-auto" : ""
             }`}
             dir={ur ? "rtl" : "ltr"}
           >
-            <div className="flex items-center justify-between border-b border-amber-200 bg-amber-50/80 px-5 py-4">
+            <div className="flex items-center justify-between border-b border-[#C59A3F]/50 bg-gradient-to-r from-[#0C3527] to-[#134E39] text-[#FAF7F2] px-5 py-4">
               <div className="flex items-center gap-2.5">
                 <img
                   src={images.logo}
                   alt="App Logo"
                   referrerPolicy="no-referrer"
-                  className="h-8 w-8 rounded-full border border-amber-400/90 shadow-xs object-cover shrink-0 ring-1 ring-amber-300/50"
+                  className="h-8 w-8 rounded-full border border-[#C59A3F] shadow-xs object-cover shrink-0 ring-1 ring-[#E5C158]/50"
                 />
                 <div>
                   <h2
-                    className={`text-base font-bold text-amber-950 leading-tight ${ur ? "urdu" : "font-display"}`}
+                    className={`text-base font-bold text-[#FDF4DE] leading-tight ${ur ? "urdu" : "font-display"}`}
                   >
                     {strings.toc[lang]}
                   </h2>
-                  <p className="text-[0.65rem] text-stone-600 font-medium">
+                  <p className="text-[0.65rem] text-[#C59A3F] font-medium">
                     {ui.academyName[lang]}
                   </p>
                 </div>
@@ -913,7 +913,7 @@ export function Reader() {
                 type="button"
                 onClick={() => setDrawer(false)}
                 aria-label="close"
-                className="rounded-lg p-1 text-stone-500 hover:bg-amber-100 hover:text-stone-900 cursor-pointer"
+                className="rounded-lg p-1 text-[#D5E5DE] hover:bg-[#1A6248] hover:text-[#FAF7F2] cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -928,7 +928,7 @@ export function Reader() {
                     goToPage(0);
                     setDrawer(false);
                   }}
-                  className={`rounded-lg border border-amber-200 bg-amber-50/60 p-2 text-center text-xs font-bold text-amber-900 hover:bg-amber-100 transition-all cursor-pointer ${ur ? "urdu" : ""}`}
+                  className={`rounded-lg border border-[#C59A3F]/40 bg-[#FDF4DE] p-2 text-center text-xs font-bold text-[#7A5B12] hover:bg-[#F9E8BD] transition-all cursor-pointer ${ur ? "urdu" : ""}`}
                 >
                   {lang === "en" ? "Front Cover" : "سرورق کتاب"}
                 </button>
@@ -938,7 +938,7 @@ export function Reader() {
                     goToPage(1);
                     setDrawer(false);
                   }}
-                  className={`rounded-lg border border-amber-200 bg-amber-50/60 p-2 text-center text-xs font-bold text-amber-900 hover:bg-amber-100 transition-all cursor-pointer ${ur ? "urdu" : ""}`}
+                  className={`rounded-lg border border-[#C59A3F]/40 bg-[#FDF4DE] p-2 text-center text-xs font-bold text-[#7A5B12] hover:bg-[#F9E8BD] transition-all cursor-pointer ${ur ? "urdu" : ""}`}
                 >
                   {strings.toc[lang]}
                 </button>
@@ -948,10 +948,10 @@ export function Reader() {
               {chapters.map((ch) => (
                 <section
                   key={ch.id}
-                  className="rounded-xl border border-amber-100 bg-white p-3 shadow-xs"
+                  className="rounded-xl border border-[#C59A3F]/25 bg-white p-3 shadow-xs"
                 >
                   <h3
-                    className={`mb-2 border-b border-amber-100 pb-1 text-xs font-bold text-amber-950 ${ur ? "urdu text-sm" : "font-display"}`}
+                    className={`mb-2 border-b border-[#C59A3F]/20 pb-1 text-xs font-bold text-[#0C3527] ${ur ? "urdu text-sm" : "font-display"}`}
                   >
                     {ch.title[lang]}
                   </h3>
@@ -967,18 +967,18 @@ export function Reader() {
                               goToPage(idx);
                               setDrawer(false);
                             }}
-                            className={`flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-start text-xs font-medium text-stone-700 hover:bg-amber-50 hover:text-amber-950 transition-all cursor-pointer ${ur ? "urdu" : ""}`}
+                            className={`flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-start text-xs font-medium text-stone-700 hover:bg-[#EBF6F1] hover:text-[#0C3527] transition-all cursor-pointer ${ur ? "urdu" : ""}`}
                           >
                             <span className="flex-1">{tp.title[lang]}</span>
                             <span className="flex shrink-0 items-center gap-0.5">
                               {[0, 1, 2].map((i) => (
                                 <Star
                                   key={i}
-                                  className={`h-3 w-3 ${i < stars ? "fill-amber-500 text-amber-500" : "text-stone-300"}`}
+                                  className={`h-3 w-3 ${i < stars ? "fill-[#C59A3F] text-[#C59A3F]" : "text-stone-300"}`}
                                 />
                               ))}
                             </span>
-                            <span className="w-6 shrink-0 text-end font-mono text-[0.7rem] font-bold text-amber-700">
+                            <span className="w-6 shrink-0 text-end font-mono text-[0.7rem] font-bold text-[#134E39]">
                               {idx + 1}
                             </span>
                           </button>
@@ -996,9 +996,9 @@ export function Reader() {
                   goToPage(topicPageIndex("certificate"));
                   setDrawer(false);
                 }}
-                className="w-full flex items-center justify-center gap-2 rounded-xl border-2 border-amber-400 bg-amber-50 p-3 text-xs font-bold text-amber-950 hover:bg-amber-100 shadow-xs transition-all cursor-pointer"
+                className="w-full flex items-center justify-center gap-2 rounded-xl border-2 border-[#C59A3F] bg-[#FDF4DE] p-3 text-xs font-bold text-[#7A5B12] hover:bg-[#F9E8BD] shadow-xs transition-all cursor-pointer"
               >
-                <Award className="h-4 w-4 text-amber-600" />
+                <Award className="h-4 w-4 text-[#C59A3F]" />
                 <span className={ur ? "urdu" : ""}>{ui.certificate[lang]}</span>
               </button>
 
@@ -1009,20 +1009,20 @@ export function Reader() {
                   setDrawer(false);
                   setIsPdfModalOpen(true);
                 }}
-                className="w-full flex items-center justify-center gap-2 rounded-xl border border-emerald-400 bg-emerald-50 p-3 text-xs font-bold text-emerald-950 hover:bg-emerald-100 shadow-xs transition-all cursor-pointer"
+                className="w-full flex items-center justify-center gap-2 rounded-xl border border-[#E5C158] bg-gradient-to-r from-[#134E39] to-[#0C3527] p-3 text-xs font-bold text-[#FAF7F2] hover:brightness-110 shadow-xs transition-all cursor-pointer"
               >
-                <Download className="h-4 w-4 text-emerald-700" />
+                <Download className="h-4 w-4 text-[#E5C158]" />
                 <span className={ur ? "urdu" : ""}>{ui.pdf[lang]}</span>
               </button>
             </div>
 
-            <div className="border-t border-amber-200 bg-amber-50/60 px-5 py-3">
+            <div className="border-t border-[#C59A3F]/30 bg-[#FAF7F2] px-5 py-3">
               <div className="flex items-center justify-between">
-                <span className={`text-xs font-bold text-stone-700 ${ur ? "urdu" : ""}`}>
+                <span className={`text-xs font-bold text-[#0C3527] ${ur ? "urdu" : ""}`}>
                   {ui.progress[lang]}:
                 </span>
-                <span className="inline-flex items-center gap-1 rounded-full bg-amber-200 px-2.5 py-0.5 text-xs font-bold text-amber-900">
-                  <Star className="h-3.5 w-3.5 fill-amber-600 text-amber-600" />
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#FDF4DE] border border-[#C59A3F]/40 px-2.5 py-0.5 text-xs font-bold text-[#7A5B12]">
+                  <Star className="h-3.5 w-3.5 fill-[#C59A3F] text-[#C59A3F]" />
                   {earnedStars} / 27
                 </span>
               </div>
